@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Register User | IntelliFace{% endblock %}
+
+{% block content %}
+<section class="page-heading compact">
+    <div>
+        <p class="eyebrow">Register user</p>
+        <h1>Add a student or employee</h1>
+        <p class="lede">Use a clear front-facing photo with one visible face for the best match quality.</p>
+    </div>
+</section>
+
+<section class="panel form-panel">
+    <form method="post" enctype="multipart/form-data">
+        <label>
+            Full name
+            <input name="name" type="text" placeholder="Example: Maya Patel" required>
+        </label>
+        <label>
+            Student or employee ID
+            <input name="person_id" type="text" placeholder="Example: EMP-1042" required>
+        </label>
+        <label>
+            Face image
+            <input name="image" type="file" accept="image/png,image/jpeg,image/webp" required>
+        </label>
+        <button class="button" type="submit">Register user</button>
+    </form>
+</section>
+{% endblock %}

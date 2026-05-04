@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | IntelliFace{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Dashboard</p>
+        <h1>IntelliFace AI Attendance System</h1>
+        <p class="lede">Register people once, recognize known faces through the webcam, and record attendance automatically with timestamps.</p>
+    </div>
+    <div class="status-panel">
+        <span class="status-dot {{ 'ok' if recognition.face_recognition_available else 'warn' }}"></span>
+        <div>
+            <strong>Face matching</strong>
+            <small>{{ 'Ready' if recognition.face_recognition_available else 'Install face_recognition' }}</small>
+        </div>
+        <span class="status-dot {{ 'ok' if recognition.yolo_available else 'neutral' }}"></span>
+        <div>
+            <strong>YOLOv8</strong>
+            <small>{{ 'Required detector loaded' if recognition.yolo_available else 'Missing dependency' }}</small>
+        </div>
+    </div>
+</section>
+
+<section class="metrics">
+    <article>
+        <span>{{ users|length }}</span>
+        <p>Registered users</p>
+    </article>
+    <article>
+        <span>{{ records|length }}</span>
+        <p>Recent attendance rows</p>
+    </article>
+</section>
+
+<section class="grid two">
+    <div class="panel">
+        <div class="panel-header">
+            <h2>Registered People</h2>
+            <a href="{{ url_for('main.register') }}">Add user</a>
+        </div>
+        {% if users %}
+            <div class="user-list">
+                {% for user in users %}
+                    <div class="user-row">
+                        <img src="{{ url_for('static', filename=user.image_path) }}" alt="{{ user.name }}">
+                        <div>
+                            <strong>{{ user.name }}</strong>
+                            <small>{{ user.person_id }}</small>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty">No users registered yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h2>Recent Attendance</h2>
+            <a href="{{ url_for('main.attendance') }}">View all</a>
+        </div>
+        {% if records %}
+            <table>
+                <thead>
+                    <tr><th>Name</th><th>ID</th><th>Timestamp</th></tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                        <tr>
+                            <td>{{ record.name }}</td>
+                            <td>{{ record.person_id }}</td>
+                            <td>{{ record.timestamp }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="empty">Attendance appears here after a known face is detected.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

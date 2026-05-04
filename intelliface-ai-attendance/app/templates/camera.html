@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Attendance Camera | IntelliFace{% endblock %}
+
+{% block content %}
+<section class="page-heading compact">
+    <div>
+        <p class="eyebrow">Live camera</p>
+        <h1>Start attendance camera</h1>
+        <p class="lede">Known faces are marked present automatically. The same person will not be duplicated on the same date.</p>
+    </div>
+</section>
+
+<section class="camera-layout">
+    <div class="camera-frame">
+        {% if running %}
+            <img src="{{ url_for('main.video_feed') }}" alt="Live attendance camera">
+        {% else %}
+            <div class="camera-placeholder">
+                <strong>Camera is stopped</strong>
+                <span>Start the camera to begin scanning.</span>
+            </div>
+        {% endif %}
+    </div>
+    <aside class="panel controls">
+        <h2>Controls</h2>
+        <form method="post" action="{{ url_for('main.start_camera') }}">
+            <label>
+                Camera index
+                <input name="camera_index" type="number" min="0" value="0">
+            </label>
+            <button class="button" type="submit" {% if running %}disabled{% endif %}>Start camera</button>
+        </form>
+        <form method="post" action="{{ url_for('main.stop_camera') }}">
+            <button class="button secondary" type="submit" {% if not running %}disabled{% endif %}>Stop camera</button>
+        </form>
+        <div class="capabilities">
+            <p><strong>Face matching:</strong> {{ 'ready' if recognition.face_recognition_available else 'missing dependency' }}</p>
+            <p><strong>YOLOv8:</strong> {{ 'required detector loaded' if recognition.yolo_available else 'missing dependency' }}</p>
+        </div>
+    </aside>
+</section>
+{% endblock %}

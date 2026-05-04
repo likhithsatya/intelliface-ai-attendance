@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Attendance Records | IntelliFace{% endblock %}
+
+{% block content %}
+<section class="page-heading compact">
+    <div>
+        <p class="eyebrow">Records</p>
+        <h1>Attendance records</h1>
+        <p class="lede">Every row is a unique person-date attendance mark.</p>
+    </div>
+    <a class="button" href="{{ url_for('main.export_attendance') }}">Export CSV</a>
+</section>
+
+<section class="panel">
+    {% if records %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Timestamp</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                    <tr>
+                        <td>{{ record.name }}</td>
+                        <td>{{ record.person_id }}</td>
+                        <td>{{ record.attendance_date }}</td>
+                        <td>{{ record.timestamp }}</td>
+                        <td><span class="pill">{{ record.status }}</span></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty">No attendance has been recorded yet.</p>
+    {% endif %}
+</section>
+{% endblock %}
