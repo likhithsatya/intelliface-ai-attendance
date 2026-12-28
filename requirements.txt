@@ -1,0 +1,10 @@
+Flask>=3.0,<4
+Flask-WTF>=1.2,<2
+cryptography>=43
+numpy>=1.26
+opencv-python-headless>=4.10
+# Prebuilt dlib, so no CMake or compiler is needed, plus its public face models.
+dlib-bin>=19.24
+face-recognition-models==0.3.0
+ultralytics>=8.3,<9
+waitress>=3

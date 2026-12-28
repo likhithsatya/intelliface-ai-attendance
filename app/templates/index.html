@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | IntelliFace{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<section class="metrics">
+    <article><span>{{ present }}</span><p>Present today</p></article>
+    <article><span>{{ people|length }}</span><p>Registered people</p></article>
+</section>
+{% if counts %}
+<section class="panel chart">
+    <h2>Attendance by day</h2>
+    {% for row in counts %}
+    <div><span>{{ row.day }}</span><meter min="0" max="{{ highest }}" value="{{ row.n }}">{{ row.n }}</meter><strong>{{ row.n }}</strong></div>
+    {% endfor %}
+</section>
+{% endif %}
+<section class="grid two">
+    <div class="panel">
+        <div class="panel-header"><h2>Registered people</h2><a href="{{ url_for('main.register') }}">Add someone</a></div>
+        {% for person in people %}
+        <div class="user-row">
+            <div><strong>{{ person.name }}</strong><small>{{ person.person_id }}, agreed {{ person.consented_at[:10] }}</small></div>
+            <details>
+                <summary>Delete</summary>
+                <form method="post" action="{{ url_for('main.delete_person', row_id=person.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="danger" type="submit">Delete {{ person.name }} and their records</button>
+                </form>
+            </details>
+        </div>
+        {% else %}
+        <p class="empty">Nobody is registered yet.</p>
+        {% endfor %}
+    </div>
+    <div class="panel">
+        <div class="panel-header"><h2>Latest attendance</h2><a href="{{ url_for('main.attendance') }}">See all</a></div>
+        {% with show_distance = false %}{% include "_records.html" %}{% endwith %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Log in | IntelliFace{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+<section class="panel form-panel">
+    {% if ready %}
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Username <input name="username" autocomplete="username" required autofocus></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Log in</button>
+    </form>
+    {% else %}
+    <p>There is no administrator yet. Create one in a terminal, then reload this page:</p>
+    <pre>flask --app app create-admin yourname</pre>
+    {% endif %}
+</section>
+{% endblock %}

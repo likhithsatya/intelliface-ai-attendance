@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Camera | IntelliFace{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <h1>Camera</h1>
+    <form method="post" action="{{ url_for('main.control_camera', action='stop' if camera.running else 'start') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="{{ 'danger' if camera.running }}" type="submit">{{ "Stop camera" if camera.running else "Start camera" }}</button>
+    </form>
+</div>
+{% if camera.error %}<div class="flash error" role="status">{{ camera.error }}</div>{% endif %}
+<div class="camera-frame">
+    {% if camera.running %}
+    <img src="{{ url_for('main.video_feed') }}" alt="Live camera with recognized people outlined">
+    {% else %}
+    <div class="camera-placeholder"><strong>The camera is off</strong></div>
+    {% endif %}
+</div>
+<p class="empty">Green: marked present. Amber: matching, not yet confirmed. Red: unknown.</p>
+{% endblock %}

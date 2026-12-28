@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Records | IntelliFace{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <h1>Attendance records</h1>
+    <a class="button" href="{{ url_for('main.export_attendance', **filters) }}">Export CSV</a>
+</div>
+<form class="filters panel" method="get">
+    <label>Name or ID <input name="text" value="{{ filters.text }}"></label>
+    <label>From <input name="start" type="date" value="{{ filters.start }}"></label>
+    <label>To <input name="end" type="date" value="{{ filters.end }}"></label>
+    <button type="submit">Filter</button>
+    <a href="{{ url_for('main.attendance') }}">Clear</a>
+</form>
+<section class="panel">
+    {% with show_distance = true %}{% include "_records.html" %}{% endwith %}
+</section>
+{% endblock %}

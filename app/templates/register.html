@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Register | IntelliFace{% endblock %}
+{% block content %}
+<h1>Register someone</h1>
+<section class="panel form-panel">
+    <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Full name <input name="name" maxlength="100" value="{{ form.name }}" required></label>
+        <label>Student or employee ID <input name="person_id" maxlength="40" value="{{ form.person_id }}" required></label>
+        <label>Photo of one person, facing the camera <input name="photo" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+        <label class="check"><input name="consent" type="checkbox" value="yes" required> This person agreed to face recognition for attendance.</label>
+        <p class="empty">The photo becomes 128 encrypted numbers, then it is discarded.</p>
+        <button type="submit">Register</button>
+    </form>
+</section>
+{% endblock %}

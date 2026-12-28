@@ -1,0 +1,7 @@
+.git
+.venv
+instance
+tests
+eval
+docs
+*.pt

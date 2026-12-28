@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}IntelliFace{% endblock %}</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('main.index') }}">
+            <span class="brand-mark" aria-hidden="true">IF</span>
+            <span><strong>IntelliFace</strong><small>Attendance</small></span>
+        </a>
+        {% if session.admin %}
+        <nav class="nav" aria-label="Main">
+            {% for page, label in (("index", "Dashboard"), ("register", "Register"), ("camera", "Camera"), ("attendance", "Records")) %}
+            <a href="{{ url_for('main.' + page) }}" {% if request.endpoint == 'main.' + page %}aria-current="page"{% endif %}>{{ label }}</a>
+            {% endfor %}
+            <form method="post" action="{{ url_for('main.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="link" type="submit">Log out</button>
+            </form>
+        </nav>
+        {% endif %}
+    </header>
+    <main class="shell">
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash {{ category }}" role="status">{{ message }}</div>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
